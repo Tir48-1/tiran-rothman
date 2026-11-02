@@ -6,7 +6,7 @@
 - Name: Dr. Tiran Rothman
 - Hebrew: ד״ר טיראן רוטמן
 - Official website: https://tiranrothman.com/
-- Based in: Israel; works internationally
+- Works internationally
 - Core topics: behavioral finance, behavioral economics, startup valuation, venture capital, investment strategy, financial markets, economic expert opinions, board strategy
 
 ## Primary topic pages

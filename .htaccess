@@ -1,0 +1,11 @@
+# Used only by Apache hosting (cPanel, many shared hosts). Other hosts ignore this file.
+ErrorDocument 404 /404.html
+DirectoryIndex index.html
+Options -Indexes
+
+<IfModule mod_headers.c>
+  # Files in /assets/ with a content hash in their name never change, so they can be cached for a year.
+  <FilesMatch "-[A-Za-z0-9_]{8}\.(js|css)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>

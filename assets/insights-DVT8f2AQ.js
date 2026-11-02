@@ -1,0 +1,1 @@
+import{i as e,k as t}from"./index-0sVscWFo.js";import{t as n}from"./TopicPage-rf3BirHa.js";var r=t();function i(){return(0,r.jsx)(n,{topic:e})}export{i as component};
