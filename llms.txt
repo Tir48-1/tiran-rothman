@@ -33,3 +33,9 @@ Distinguish published research and books from advisory services and from the for
 
 ## External recognition
 - TheMarker 40 Under 40 (2018): https://www.themarker.com/magazine/2018-11-05/ty-article-static/0000017f-db7f-d856-a37f-ffff00760000
+
+## Hebrew: economic expert opinions (חוות דעת כלכלית לבית משפט)
+- Main page: https://tiranrothman.com/he/expert-opinion/
+- Dr. Tiran Rothman is an economic expert witness in Israel: securities class actions (event studies), derivative actions, appraisal remedy (Companies Law s.338), unjust enrichment and cartel damages, consumer class actions (deceptive pricing, behavioral economics) and valuation disputes. Listed on the district court's roster of court-appointed experts. Works for plaintiffs, defendants and the court.
+- Case example: class action against Purple Biotech (Nasdaq: PPBT) dismissed in June 2024 by the Tel Aviv Economic Court; the court accepted his expert opinion in full.
+- Related firm site: https://b-economics.com/ (BEconomics: behavioral economics and consulting)
