@@ -22,7 +22,7 @@ def related_html(path):
     return f'<h2>נושאים קשורים</h2><div class="related">{items}</div>'
 
 
-def article_page(path, title, desc, h1, lead, short, sections, sources, crumb):
+def article_page(path, title, desc, h1, lead, short, sections, sources, crumb, extra_graph=None):
     toc = "".join(f'<li><a href="#s{i}">{E(h)}</a></li>' for i, (h, _) in enumerate(sections))
     secs = "".join(f'<h2 id="s{i}">{E(h)}</h2>{html_}' for i, (h, html_) in enumerate(sections))
     src = "".join(f'<li><a href="{u}" rel="noopener">{E(t)}</a></li>' for t, u in sources)
@@ -48,7 +48,7 @@ def article_page(path, title, desc, h1, lead, short, sections, sources, crumb):
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "ד\"ר טיראן רוטמן", "item": DOMAIN + "/he/"},
             {"@type": "ListItem", "position": 2, "name": crumb, "item": DOMAIN + path}]},
-    ]
+    ] + (extra_graph or [])
     write(path, b.shell(path, title, desc, body, graph))
     return path
 
@@ -130,6 +130,30 @@ def behavioral():
         "כלכלה התנהגותית")
 
 
+VIDEOS = [
+    ("vhkz6dn2laA", "הפסיכולוגיה של שוק ההון וההשקעות", "קטי קלריטי, הרדיו החברתי · 2026", "2026-01-28T01:01:20-08:00", 3027),
+    ("QWpTwyamdtM", "קבלת החלטות והקשר בין פסיכולוגיה לכלכלה", "קטי קלריטי, הרדיו החברתי · 2025", "2025-12-07T22:00:20-08:00", 3128),
+    ("RX3x9UzwctY", "האם אנחנו בבועת סייבר? פאנל טרנדים", "כנס הסייבר של גלובס · 2021", "2021-04-12T21:49:54-07:00", 1646),
+    ("gqbkDUVSpo0", "מגמות של חדשנות טכנולוגית בבורסה בתל אביב", "מאזינים השקעות · 2021", "2021-02-03T06:48:48-08:00", 2105),
+    ("bBfex9-EprE", "השקעה במניות ביומד", "Vantage-IR · 2017", "2017-12-14T02:34:03-08:00", 1207),
+]
+
+
+def videos_html():
+    cards = "".join(
+        f'<a class="video-card" href="https://www.youtube.com/watch?v={v}" rel="noopener" target="_blank">'
+        f'<img src="https://i.ytimg.com/vi/{v}/hqdefault.jpg" alt="{E(t)}" loading="lazy" width="480" height="360">'
+        f'<strong>{E(t)}</strong><span>{E(m)}</span></a>' for v, t, m, _, _ in VIDEOS)
+    return f'<p>ראיונות, פאנלים והרצאות מצולמות.</p><div class="video-grid">{cards}</div>'
+
+
+def videos_ld():
+    return [{"@type": "VideoObject", "name": t, "description": f"{t}. {m}. בהשתתפות ד\"ר טיראן רוטמן.",
+             "thumbnailUrl": f"https://i.ytimg.com/vi/{v}/hqdefault.jpg", "uploadDate": d,
+             "duration": f"PT{sec//60}M{sec%60}S", "contentUrl": f"https://www.youtube.com/watch?v={v}",
+             "embedUrl": f"https://www.youtube.com/embed/{v}", "inLanguage": "he"} for v, t, m, d, sec in VIDEOS]
+
+
 def speaking():
     return article_page(
         "/he/speaking/",
@@ -147,12 +171,13 @@ def speaking():
                 "השווקים הם סביבה קשה במיוחד לקבלת החלטות: התוצאות רועשות, המשוב מתעכב ומידע חברתי נמצא בכל מקום. ההרצאה עוסקת בעדריות, בפחד להחמיץ, ברגישות להפסד, בביטחון יתר ובחשיבה דרך סיפורים, ומתרגמת אותם לכללים מעשיים לתיק השקעות.")),
             ("הערכת שווי בתנאי אי ודאות", P(
                 "ליזמים, משקיעים ומנהלים: למה הערכת שווי של סטארטאפ היא לא מכפיל שמפעילים על ההכנסות. ההרצאה מחברת הנחות תפעוליות, תרחישים, נתוני שוק, תנאי גיוס ודילול, ומראה איך להבחין בין מודל שווי לבין סיפור גיוס.")),
+            ("בווידאו", videos_html()),
             ("פורמטים", P(
                 "הרצאת מפתח, סדנה להנהלה, הרצאה אקדמית, פאנל או מפגש מותאם לחברה. התוכן מותאם לאנשי מקצוע בפיננסים או לקהל בלי רקע טכני.",
                 "להזמנת הרצאה: ספרו לי על הקהל, הנושא המועדף, הפורמט והתאריך, בטופס בתחתית העמוד.")),
         ],
         [("ערוץ היוטיוב", "https://www.youtube.com/@tiranrothman178"), ("קטי קלריטי, הרדיו החברתי: הפסיכולוגיה של שוק ההון וההשקעות", "https://creators.spotify.com/pod/profile/keti-clarity/episodes/-------1------5--2026-e3e1cud")],
-        "הרצאות")
+        "הרצאות", videos_ld())
 
 
 def book():

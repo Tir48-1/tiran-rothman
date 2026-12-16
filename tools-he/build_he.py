@@ -342,7 +342,7 @@ FAQ = [
 ]
 
 MEDIA = [
-    ("כלכליסט", "\"הרבה מאוד פעמים אנליסטים חוטאים באופטימיות\": על הטיות בהערכות שווי", "https://www.calcalist.co.il/markets/articles/0,7340,L-3743879,00.html"),
+    ("כלכליסט", "\"הרבה מאוד פעמים אנליסטים חוטאים באופטימיות\": על הטיות בהערכות שווי", "https://www.calcalist.co.il/articles/0,7340,L-3743879,00.html"),
     ("TheMarker", "\"כוחה של ברירת המחדל\": טור על כלכלה התנהגותית", "https://themarker.com/opinion/1.3060700"),
     ("כלכליסט (CTech)", "The dark side of an economic crisis among technology companies: על נזק כלכלי למשקיעים בחברות פרטיות", "https://www.calcalistech.com/ctechnews/article/byvbxk2fq"),
     ("גלובס", "\"הקורונה עומדת להראות מי עשה פוילישטיקים\": על זיהוי הונאות חשבונאיות", "https://www.globes.co.il/news/article.aspx?did=1001334148"),
@@ -355,8 +355,8 @@ MEDIA = [
 def build_hub():
     path = "/he/expert-opinion/"
     title = "חוות דעת כלכלית לבית משפט | ד\"ר טיראן רוטמן, מומחה כלכלי"
-    desc = ("ד\"ר טיראן רוטמן, מומחה כלכלי לחוות דעת בבתי משפט: תביעות ייצוגיות בניירות ערך, Event Study, "
-            "תביעות נגזרות, סעד הערכה, עשיית עושר ותביעות צרכניות. מטעם תובעים, נתבעים ובית המשפט.")
+    desc = ("ד\"ר טיראן רוטמן, מומחה כלכלי לחוות דעת בבתי משפט: תביעות ייצוגיות, Event Study, "
+            "תביעות נגזרות, סעד הערכה ותביעות צרכניות. מטעם תובעים, נתבעים ובית המשפט.")
 
     creds = [
         ("רשימת המומחים של בית המשפט", "משמש מומחה מטעם בית המשפט המחוזי"),
@@ -478,8 +478,8 @@ def build_cases():
     paths = []
     for c in CASES:
         path = f"/he/expert-opinion/cases/{c['slug']}/"
-        title = f"{c['title']} | חוות דעת כלכלית של ד\"ר טיראן רוטמן"
-        desc = f"{c['short']}: {c['question']} {c['result']}"[:300]
+        title = c.get("seo_title") or f"{c['short']} | חוות דעת של ד\"ר רוטמן"
+        desc = c.get("seo_desc") or f"{c['short']}: {c['result']}"
         src_html = "".join(f'<li><a href="{u}"' + ('' if u.startswith('/') else ' rel="noopener"') + f'>{E(t)}</a></li>' for t, u in c["sources"])
         others = "".join(f'<li><a href="/he/expert-opinion/cases/{o["slug"]}/">{E(o["title"])}</a></li>' for o in CASES if o is not c)
         status = "פסק דין" if c["kind"] == "ruling" else "בקשה שהוגשה, ההליך מתנהל"
