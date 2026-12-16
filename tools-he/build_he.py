@@ -196,7 +196,8 @@ CASES = [
      "quotes": [("סעיף 27 לפסק הדין", "מקובלת עליי חוות הדעת של ד\"ר רוטמן"),
                 ("סעיף 25 לפסק הדין, על המומחה מטעם המבקשים", "איני רואה בכל הכבוד, לסמוך או לקבל את חוות הדעת של ד\"ר כורש גליל"),
                 ("סעיף 25(ב) לפסק הדין", "בכך, למעשה מאשר ד\"ר כורש גליל את טענת המומחה רוטמן")],
-     "sources": [("פסק הדין המלא (PDF)", "https://www.fwmk-law.co.il/wp-content/uploads/2024/06/W6026182-V001_LAW.pdf"),
+     "sources": [("פסק הדין המלא (PDF)", "/he/assets/rulings/kitov-pharma-23821-02-17.pdf"),
+                 ("פסק הדין באתר משרד עו\"ד FWMK", "https://www.fwmk-law.co.il/wp-content/uploads/2024/06/W6026182-V001_LAW.pdf"),
                  ("דיווח החברה ל-SEC על דחיית הבקשה", "https://www.sec.gov/Archives/edgar/data/1614744/000121390025022192/ea0232483-20f_purple.htm")]},
     {"slug": "levinsky-ofer", "kind": "ruling",
      "title": "לוינסקי-עופר: ייצוגית בניירות ערך אושרה חלקית",
@@ -451,7 +452,7 @@ def build_cases():
         path = f"/he/expert-opinion/cases/{c['slug']}/"
         title = f"{c['title']} | חוות דעת כלכלית של ד\"ר טיראן רוטמן"
         desc = f"{c['short']}: {c['question']} {c['result']}"[:300]
-        src_html = "".join(f'<li><a href="{u}" rel="noopener">{E(t)}</a></li>' for t, u in c["sources"])
+        src_html = "".join(f'<li><a href="{u}"' + ('' if u.startswith('/') else ' rel="noopener"') + f'>{E(t)}</a></li>' for t, u in c["sources"])
         others = "".join(f'<li><a href="/he/expert-opinion/cases/{o["slug"]}/">{E(o["title"])}</a></li>' for o in CASES if o is not c)
         status = "פסק דין" if c["kind"] == "ruling" else "בקשה שהוגשה, ההליך מתנהל"
         body = f"""
@@ -483,7 +484,7 @@ def build_cases():
             {"@type": "Article", "@id": DOMAIN + path + "#article", "headline": c["title"], "description": desc,
              "inLanguage": "he", "author": {"@id": PERSON_ID}, "about": {"@type": "Thing", "name": c["short"]},
              "mainEntityOfPage": DOMAIN + path, "dateModified": TODAY,
-             "citation": [u for _, u in c["sources"]], "isPartOf": {"@id": DOMAIN + "/he/expert-opinion/#webpage"}},
+             "citation": [(DOMAIN + u if u.startswith("/") else u) for _, u in c["sources"]], "isPartOf": {"@id": DOMAIN + "/he/expert-opinion/#webpage"}},
             {"@type": "BreadcrumbList", "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": "ד\"ר טיראן רוטמן", "item": DOMAIN + "/he/"},
                 {"@type": "ListItem", "position": 2, "name": "חוות דעת כלכלית לבית משפט", "item": DOMAIN + "/he/expert-opinion/"},
