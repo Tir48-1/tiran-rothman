@@ -76,6 +76,40 @@ fetch(f.action,{{method:'POST',body:new FormData(f),headers:{{Accept:'applicatio
 </script>"""
 
 
+HE_NAV = [
+    ("/he/expert-opinion/", "חוות דעת לבית משפט"),
+    ("/he/valuation/", "הערכות שווי"),
+    ("/he/behavioral-finance/", "כלכלה התנהגותית"),
+    ("/he/speaking/", "הרצאות"),
+    ("/he/book/", "הספר"),
+    ("/he/research/", "מחקר ופרסומים"),
+]
+# Hebrew page -> English counterpart
+EN_ALT = {"/he/": "/", "/he/expert-opinion/": "/expert-opinions/", "/he/valuation/": "/startup-valuation/",
+          "/he/behavioral-finance/": "/behavioral-finance/", "/he/speaking/": "/speaking/",
+          "/he/book/": "/book/", "/he/research/": "/research/"}
+
+
+def alt_html(path):
+    en = EN_ALT.get(path)
+    if not en:
+        return ""
+    return (f'<link rel="alternate" hreflang="he" href="{DOMAIN}{path}">\n'
+            f'<link rel="alternate" hreflang="en" href="{DOMAIN}{en}">\n'
+            f'<link rel="alternate" hreflang="x-default" href="{DOMAIN}{en}">')
+
+
+def nav_html(path):
+    en = EN_ALT.get(path, "/")
+    items = "".join(f'<a href="{h}"' + (' aria-current="page"' if path == h or (h != "/he/" and path.startswith(h)) else "") + f'>{E(t)}</a>' for h, t in HE_NAV)
+    return f"""<nav aria-label="ראשי">
+{items}
+<a class="lang" href="{en}" lang="en" hreflang="en">English</a>
+<a class="cta" href="#contact">יצירת קשר</a>
+<details class="menu"><summary aria-label="תפריט">תפריט</summary><div class="menu-panel">{items}<a href="{BE}/">BEconomics</a><a href="{en}" lang="en">English</a></div></details>
+</nav>"""
+
+
 LOGO = ('<svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="trg" x1="0" y1="0" x2="40" y2="40" '
         'gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#E6F1FB"/><stop offset=".55" stop-color="#5BB4FF"/>'
         '<stop offset="1" stop-color="#6D5BFF"/></linearGradient></defs><rect x=".75" y=".75" width="38.5" height="38.5" '
@@ -117,6 +151,7 @@ def shell(path, title, desc, body, ld_graph):
 <meta name="author" content="ד&quot;ר טיראן רוטמן">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <link rel="canonical" href="{canonical}">
+{alt_html(path)}
 <meta property="og:type" content="profile">
 <meta property="og:locale" content="he_IL">
 <meta property="og:site_name" content="Tiran Rothman">
@@ -138,14 +173,7 @@ def shell(path, title, desc, body, ld_graph):
 <a class="skip" href="#main">דילוג לתוכן</a>
 <header class="top"><div class="wrap">
 <a class="brand" href="/he/">{LOGO}<span>ד"ר טיראן רוטמן</span></a>
-<nav aria-label="ראשי">
-<a href="/he/expert-opinion/"{' aria-current="page"' if path == "/he/expert-opinion/" else ""}>חוות דעת לבית משפט</a>
-<a href="/startup-valuation/">הערכות שווי</a>
-<a href="/research/">מחקר ופרסומים</a>
-<a href="{BE}/">BEconomics</a>
-<a class="lang" href="/expert-opinions/" lang="en" hreflang="en">English</a>
-<a class="cta" href="#contact">יצירת קשר</a>
-</nav>
+{nav_html(path)}
 </div></header>
 <main id="main">
 {body}
@@ -526,6 +554,8 @@ def update_llms(paths):
 
 if __name__ == "__main__":
     built = [build_hub()] + build_cases()
+    import pages_he
+    built += pages_he.build_all()
     update_sitemap(built)
     update_llms(built)
     print("built", built)
