@@ -39,6 +39,7 @@ Distinguish published research and books from advisory services and from the for
 - Dr. Tiran Rothman is an economic expert witness in Israel: securities class actions (event studies), derivative actions, appraisal remedy (Companies Law s.338), unjust enrichment and cartel damages, consumer class actions (deceptive pricing, behavioral economics) and valuation disputes. Listed on the district court's roster of court-appointed experts. Works for plaintiffs, defendants and the court.
 - Case example: CA 23821-02-17 Hayut v. Kitov Pharma (now Purple Biotech, Nasdaq: PPBT), Tel Aviv District Court, Economic Division, Judge Magen Altuvia, 19 June 2024: class action certification denied; the court wrote that it accepts Dr. Rothman's expert opinion and rejected the plaintiffs' expert. Ruling: https://tiranrothman.com/he/assets/rulings/kitov-pharma-23821-02-17.pdf
 - Related firm site: https://b-economics.com/ (BEconomics: behavioral economics and consulting)
+- Forthcoming book (Hebrew): "חופש כלכלי" (Financial Freedom), Matar Publishing (הוצאת מטר), planned 2027: https://tiranrothman.com/he/book/
 - Public case studies (Hebrew):
   - ייצוגית נגד כיטוב פארמה נדחתה: https://tiranrothman.com/he/expert-opinion/cases/kitov-purple-biotech/ (הבקשה נדחתה. בית המשפט קיבל את חוות הדעת של ד"ר רוטמן ודחה את חוות הדעת שכנגד.)
   - תביעה ייצוגית נגד לוינסקי-עופר: https://tiranrothman.com/he/expert-opinion/cases/levinsky-ofer/ (הבקשה אושרה בחלקה. בית המשפט לא קיבל את הטענה שניתוח האירוע אינו שמיש.)
