@@ -13,8 +13,6 @@ BE = "https://b-economics.com"
 TODAY = datetime.date.today().isoformat()
 E = html.escape
 
-# Set to True only after the client in the Alrov appraisal case approves a public reference.
-INCLUDE_ALROV = False
 
 EMAIL = "tiran@b-economics.com"
 WA = "972526645234"
@@ -25,6 +23,57 @@ BOOK_URL = "https://link.springer.com/book/10.1007/978-3-030-38847-8"
 
 def be_case(slug):
     return BE + "/client/" + quote(slug) + "/"
+
+
+def links_html(links):
+    out = []
+    for t, u in links:
+        rel = "" if u.startswith("/") else ' rel="noopener"'
+        out.append(f'<a class="more" href="{u}"{rel}>{E(t)}</a>')
+    return " · ".join(out)
+
+
+TEL = "+972526645234"
+
+
+def contact_html():
+    wa_text = quote("שלום ד\"ר רוטמן, אני פונה בעניין חוות דעת כלכלית לתיק.")
+    return f"""<section id="contact" aria-labelledby="contact-t"><div class="wrap"><div class="contact contact-grid">
+<div>
+<h2 id="contact-t">יש לכם תיק שצריך בו מומחה כלכלי?</h2>
+<p>ספרו לי בקצרה על ההליך, על הצד שאתם מייצגים ועל לוחות הזמנים. אחזור אליכם לשיחת היכרות, ואבדוק קודם שאין ניגוד עניינים.</p>
+<ul class="lines">
+<li><a class="btn btn-main" href="tel:{TEL}">חיוג: {WA_DISPLAY}</a></li>
+<li><a class="btn btn-ghost" href="https://wa.me/{WA}?text={wa_text}" rel="noopener">וואטסאפ</a></li>
+<li><a class="btn btn-ghost" href="mailto:{EMAIL}?subject={quote('פנייה בנושא חוות דעת כלכלית')}">{EMAIL}</a></li>
+<li><a class="btn btn-ghost" href="{LINKEDIN}" rel="noopener">LinkedIn</a></li>
+</ul>
+</div>
+<form id="contact-form" class="form" action="https://formsubmit.co/ajax/{EMAIL}" method="POST" novalidate>
+<input type="hidden" name="_subject" value="פנייה בנושא חוות דעת כלכלית (tiranrothman.com)">
+<input type="hidden" name="_template" value="table">
+<input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="row2">
+<label>שם<input name="שם" autocomplete="name" required></label>
+<label>טלפון<input name="טלפון" type="tel" autocomplete="tel" dir="ltr"></label>
+</div>
+<label>אימייל<input name="email" type="email" autocomplete="email" dir="ltr" required></label>
+<label>משרד או ארגון<input name="משרד" autocomplete="organization"></label>
+<label>על התיק בקצרה<textarea name="הודעה" rows="4" required placeholder="סוג ההליך, הצד שאתם מייצגים, מועד הגשה משוער"></textarea></label>
+<button class="btn btn-main" type="submit">שליחה</button>
+<p class="form-status" role="status" aria-live="polite"></p>
+</form>
+</div></div></section>
+<script>
+(function(){{var f=document.getElementById('contact-form');if(!f)return;var st=f.querySelector('.form-status');
+f.addEventListener('submit',function(e){{e.preventDefault();if(f._honey&&f._honey.value)return;
+if(!f.checkValidity()){{st.className='form-status err';st.textContent='נא למלא שם, אימייל ותיאור קצר.';return;}}
+var b=f.querySelector('button');b.disabled=true;st.className='form-status';st.textContent='שולח...';
+fetch(f.action,{{method:'POST',body:new FormData(f),headers:{{Accept:'application/json'}}}}).then(function(r){{if(!r.ok)throw 0;return r.json();}})
+.then(function(){{f.reset();st.className='form-status ok';st.textContent='ההודעה נשלחה. אחזור אליכם בהקדם.';}})
+.catch(function(){{st.className='form-status err';st.innerHTML='ההודעה לא נשלחה. אפשר לכתוב ל-<a href="mailto:{EMAIL}">{EMAIL}</a> או בוואטסאפ.';}})
+.finally(function(){{b.disabled=false;}});}});}})();
+</script>"""
 
 
 LOGO = ('<svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="trg" x1="0" y1="0" x2="40" y2="40" '
@@ -132,39 +181,95 @@ AREAS = [
      ["הערכות שווי לחברות טכנולוגיה ומדעי החיים", "SAFE, אג\"ח להמרה וזכויות משקיעים", "סכסוכי שותפים ופירוק שותפויות", "ביקורת על חוות דעת נגדית"]),
 ]
 
+# Public case studies. Every fact here comes from a public source linked on the page.
+CASES = [
+    {"slug": "levinsky-ofer", "kind": "ruling",
+     "title": "לוינסקי-עופר: ייצוגית בניירות ערך אושרה חלקית",
+     "short": "תביעה ייצוגית נגד לוינסקי-עופר",
+     "meta": "ת\"צ 62995-12-21 · בית המשפט המחוזי בתל אביב, המחלקה הכלכלית · כב' השופט יעקב שרביט · 14.12.2023",
+     "side": "מטעם המבקשים (בעלי מניות)",
+     "background": "בעלי מניות טענו שלוינסקי-עופר כללה פרטים מטעים בדיווחים על פרויקט התחדשות עירונית בקריית מלאכי, ובהם מצג שלפיו נחתם הסכם מחייב מול הרשות המקומית. אחרי דיווח מיידי מ-26 בדצמבר 2021 מחיר המניה ירד בחדות.",
+     "question": "האם הדיווחים המטעים הזיזו את מחיר המניה והאג\"ח, ומה גובה הנזק לבעלי ניירות הערך.",
+     "method": "ניתוח אירוע (Event Study) סביב מועדי הדיווח, מבוסס על השערת השוק היעיל. חוות הדעת מצאה קשר ישיר וחזק בין הדיווח לבין ירידת המחיר, ואמדה את הנזק המצרפי בעשרות מיליוני שקלים.",
+     "outcome": "המומחה מטעם המשיבים טען שהניתוח לא מפריד בין הדיווח לבין כתבות שפורסמו באותו חלון זמן. בית המשפט קבע שהכתבות תרמו כנראה לחלק מהירידה, אבל לא קיבל את הטענה שניתוח האירוע אינו שמיש. הבקשה לאישור התביעה הייצוגית התקבלה בחלקה, לגבי המצג על הסכם מחייב עם הרשות המקומית.",
+     "result": "הבקשה אושרה בחלקה. בית המשפט לא קיבל את הטענה שניתוח האירוע אינו שמיש.",
+     "sources": [("פסק הדין במאגר אפיק ושות'", "https://he.afiklaw.com/caselaw/16004")]},
+    {"slug": "nofar-energy", "kind": "filed",
+     "title": "נופר אנרג'י: הסתרת התפטרות המנכ\"לים",
+     "short": "בקשה לייצוגית נגד נופר",
+     "meta": "בקשה לאישור תביעה ייצוגית · בית המשפט המחוזי מרכז-לוד · יוני 2025",
+     "side": "מטעם המבקשת (בעלת מניות)",
+     "background": "בעלת מניות טענה שנופר ובעל השליטה הסתירו מהמשקיעים את ההתפטרות הצפויה של שני המנכ\"לים, וכן הסכם שהגביל את מכירת המניות שלהם. לטענתה נגרם לציבור בעלי המניות נזק של כ-58.8 מיליון ש\"ח.",
+     "question": "מה הייתה ההשפעה של ההודעה על התפטרות המנכ\"לים על מחיר המניה, והאם עיתוי הדיווחים נועד לרכך אותה.",
+     "method": "אמידת השפעת ההודעה על מחיר המניה, שנאמדה בכ-4.3%. בנוסף נותח הדפוס ההתנהגותי של תזמון גילוי: חברות שמצמידות הודעה שלילית למידע חיובי כדי להסיט ממנה את תשומת הלב.",
+     "outcome": "הבקשה הוגשה ביוני 2025. ההליך מתנהל.",
+     "result": "השפעת ההודעה על המניה נאמדה בכ-4.3%. ההליך מתנהל.",
+     "sources": [("Ynet, יוני 2025", "https://www.ynet.co.il/economy/article/b1yxaurvex")]},
+    {"slug": "alrov-appraisal", "kind": "filed",
+     "title": "אלרוב: סעד הערכה אחרי הצעת רכש מלאה",
+     "short": "סעד הערכה באלרוב נדל\"ן ומלונאות",
+     "meta": "בקשה לסעד הערכה לפי סעיף 338 לחוק החברות · אלרוב נדל\"ן ומלונאות",
+     "side": "מטעם המבקשת",
+     "background": "המבקשת טענה שהתמורה בהצעת הרכש המלאה, 322.41 ש\"ח למניה, משקפת ניכיון של כ-10% מההון העצמי, ושבחברה שבעל השליטה מחזיק בכ-88% ממניותיה והסחירות בה דלה, מחיר השוק אינו אמת מידה לשווי ההוגן.",
+     "question": "מה היה השווי ההוגן של מניית אלרוב במועד הקובע.",
+     "method": "הערכת שווי הוגן למועד הקובע, ובחינת הפער בין השווי לבין התמורה ששולמה.",
+     "outcome": "חוות הדעת העמידה את השווי ההוגן על כ-357.94 ש\"ח למניה, פער של כ-35.53 ש\"ח (כ-11%) מעל התמורה. ההליך מתנהל.",
+     "result": "שווי הוגן של כ-357.94 ש\"ח למניה, כ-11% מעל התמורה ששולמה.",
+     "sources": [("News1", "https://www.news1.co.il/Archive/001-D-525965-00.html")]},
+    {"slug": "sunny-samsung", "kind": "filed",
+     "title": "סאני תקשורת: פגיעה ביבוא המקביל של סמסונג",
+     "short": "ייצוגית בתחום התחרות נגד סאני",
+     "meta": "ת\"צ 32281-07-26 · בית המשפט המחוזי בתל אביב · 2026",
+     "side": "מטעם המבקשים (צרכנים)",
+     "background": "הבקשה טוענת שסאני תקשורת סלולרית, יבואנית סמסונג, פגעה ביבוא המקביל של מכשירי סמסונג וניצלה כוח שוק כדי לגבות מחירים מופרזים מהצרכנים, על רקע הודעה של רשות התחרות על עיצום כספי.",
+     "question": "האם ההתנהלות המיוחסת לחברה מסוגלת לצמצם את היבוא המקביל ולשמר מחירים גבוהים לצרכן.",
+     "method": "ניתוח כלכלת תחרות: השוואה בין תרחיש ההתנהלות בפועל לבין תנאי שוק תחרותי שבו היבוא המקביל מרסן את המחירים.",
+     "outcome": "לפי חוות הדעת, ההתנהלות המיוחסת מסוגלת לצמצם את היבוא המקביל באופן מובהק ולשמר רמות מחיר גבוהות. ההליך מתנהל.",
+     "result": "חוות הדעת: ההתנהלות מסוגלת לצמצם את היבוא המקביל ולשמר מחירים גבוהים.",
+     "sources": [("News1", "https://www.news1.co.il/Archive/001-D-521104-00.html")]},
+    {"slug": "bol-amir", "kind": "filed",
+     "title": "BOL ואמיר שיווק: טעות בדוחות הכספיים",
+     "short": "ייצוגית בעקבות טעות בדוחות",
+     "meta": "בקשה לאישור תביעה ייצוגית · אוגוסט 2022",
+     "side": "מטעם המבקש (בעל מניות)",
+     "background": "BOL פארמה, שאמיר שיווק מחזיקה בכ-35% ממניותיה, דיווחה על רווח של כ-19 מיליון ש\"ח לשנת 2021. בהמשך התברר שבגלל טעות בחישוב חוב לספקים הרווח בפועל היה כ-400 אלף ש\"ח בלבד.",
+     "question": "האם הירידה במניית אמיר שיווק אחרי הדיווח על הטעות נגרמה בגלל הטעות עצמה.",
+     "method": "ניתוח אירוע: תשואת המניה בשבוע שאחרי הדיווח, ביחס למדד ת\"א 125.",
+     "outcome": "חוות הדעת מצאה ירידה של כ-11% ביחס למדד בשבוע שאחרי הדיווח, ותמכה בכך שהיא נגרמה בגלל הדיווח. הנזק לכלל בעלי המניות נאמד בבקשה בכ-46.8 מיליון ש\"ח.",
+     "result": "ירידה של כ-11% ביחס למדד ת\"א 125, שיוחסה לדיווח על הטעות.",
+     "sources": [("מגזין קנאביס, אוגוסט 2022", "https://www.xn--4dbcyzi5a.com/%D7%AA%D7%91%D7%99%D7%A2%D7%94-%D7%99%D7%99%D7%A6%D7%95%D7%92%D7%99%D7%AA-%D7%A2%D7%9C-%D7%A1%D7%9A-46-%D7%9E%D7%99%D7%9C%D7%99%D7%95%D7%9F-%D7%A9%D7%A7%D7%9C-%D7%94%D7%95%D7%92%D7%A9%D7%94-%D7%A0/")]},
+]
+
+SEC_PURPLE = "https://www.sec.gov/Archives/edgar/data/1614744/000121390025022192/ea0232483-20f_purple.htm"
+
 PROOF = [
-    {"featured": True, "title": "תביעה ייצוגית נגד חברה הנסחרת בנאסד\"ק",
-     "meta": "Purple Biotech (Nasdaq: PPBT) · הגנה · בית המשפט הכלכלי בתל אביב",
+    {"featured": True, "title": "Purple Biotech: ייצוגית נגד חברת נאסד\"ק נדחתה",
+     "meta": "Purple Biotech (לשעבר כיטוב פארמה) · הגנה · בית המשפט הכלכלי בתל אביב · כב' השופט מגן אלטוביה",
      "text": "השאלה הייתה אם הודעה על ממצאי ועדה מייעצת היא שהפילה את המניה. חוות הדעת שילבה ניתוח אירוע עם ניתוח של אופן הפעולה של ועדות כאלה בחברות מדעי החיים.",
-     "result": "יוני 2024: התביעה נדחתה. בית המשפט קיבל את חוות הדעת במלואה ודחה את חוות הדעת של המומחה מטעם התובעים.",
-     "url": be_case("חוות-דעת-כלכלית-להגנה-מפני-תביעה-ייצוג-2")},
+     "result": "19 ביוני 2024: הבקשה לאישור נדחתה. בית המשפט קיבל את חוות הדעת במלואה ודחה את חוות הדעת של המומחה מטעם התובעים.",
+     "links": [("לפרטי התיק", be_case("חוות-דעת-כלכלית-להגנה-מפני-תביעה-ייצוג-2")), ("הדחייה בדיווח החברה ל-SEC", SEC_PURPLE)]},
+    {"featured": True, "title": CASES[0]["title"], "meta": CASES[0]["meta"], "text": CASES[0]["question"],
+     "result": CASES[0]["result"], "links": [("לקייס המלא", "/he/expert-opinion/cases/levinsky-ofer/"), ("פסק הדין", CASES[0]["sources"][0][1])]},
     {"featured": True, "title": "עדות מומחה בבית משפט באוסטרליה",
      "meta": "חברת אנרגיה ציבורית (ASX) · אישור מחיקה ממסחר ורישום בנאסד\"ק",
      "text": "חוות דעת של כלכלן בינלאומי על ההצדקה הכלכלית למעבר מהבורסה האוסטרלית לנאסד\"ק, לצד הערכת שווי לקראת הרישום.",
      "result": "אחרי העדות, בית המשפט קיבל את חוות הדעת במלואה ואישר את המהלך.",
-     "url": be_case("חוות-דעת-כלכלית-לטובת-רישום-מניות-חברה")},
-    {"featured": False, "title": "תביעה ייצוגית נגד חברת נדל\"ן ציבורית",
-     "meta": "מטעם בעלי מניות (תובעים) · בית המשפט הכלכלי בתל אביב",
-     "text": "ניתוח אירוע סביב פעולת החברה וההודעה עליה, כולל נזק ישיר ונזק עקיף בגישת העלות האלטרנטיבית.",
-     "result": "נמצאה ירידה משמעותית ומובהקת במחיר המניה. ההליך מתנהל.",
-     "url": be_case("חוות-דעת-כלכלית-לטובת-תביעת-חברת-נדלן")},
+     "links": [("לפרטי התיק", be_case("חוות-דעת-כלכלית-לטובת-רישום-מניות-חברה"))]},
+] + [
+    {"featured": False, "title": c["title"], "meta": c["meta"], "text": c["question"], "result": c["result"],
+     "links": [("לקייס המלא", f"/he/expert-opinion/cases/{c['slug']}/"), ("מקור", c["sources"][0][1])]} for c in CASES[1:]
+] + [
     {"featured": False, "title": "תביעה ייצוגית נגד חברה דואלית",
      "meta": "הגנה · חברה הנסחרת בתל אביב ובנאסד\"ק",
      "text": "האם החברה הייתה צריכה לחכות לתוצאות ניסוי קליני לפני גיוס ההון? ניתוח של מאות חברות ביוטכנולוגיה ושל התנהגות משקיעים סביב אירועי FDA.",
      "result": "גם אחרי אישור FDA, המניות נוטות לרדת בכ-8% בשלושים ימי המסחר שאחרי האישור. ההליך מתנהל.",
-     "url": be_case("חוות-דעת-כלכלית-להגנה-מפני-תביעה-ייצוג")},
+     "links": [("לפרטי התיק", be_case("חוות-דעת-כלכלית-להגנה-מפני-תביעה-ייצוג"))]},
     {"featured": False, "title": "תביעת משקיעים: SAFE ואג\"ח להמרה",
      "meta": "חברת טכנולוגיה פרטית · בית המשפט הכלכלי בתל אביב",
      "text": "אילו זכויות מגיעות למשקיעים לפי מבנה ההשקעה, והאם SAFE הוא גיוס הון או גיוס חוב.",
      "result": "מסקנת חוות הדעת: SAFE הוא גיוס הון ולא חוב. ההליך מתנהל.",
-     "url": be_case("חוות-דעת-כלכלית-לטובת-חברת-טכנולוגיה-פ")},
+     "links": [("לפרטי התיק", be_case("חוות-דעת-כלכלית-לטובת-חברת-טכנולוגיה-פ"))]},
 ]
-if INCLUDE_ALROV:
-    PROOF.insert(2, {"featured": False, "title": "סעד הערכה בהצעת רכש מלאה",
-                     "meta": "אלרוב נדל\"ן ומלונאות · מטעם המבקשת",
-                     "text": "חוות דעת על השווי ההוגן של המניה במועד הקובע, מול התמורה ששולמה בהצעת הרכש המלאה.",
-                     "result": "השווי ההוגן שנקבע: כ-357.94 ש\"ח למניה, כ-11% מעל התמורה ששולמה.",
-                     "url": "https://www.news1.co.il/Archive/001-D-525965-00.html"})
 
 STEPS = [
     ("שיחת היכרות ובדיקת ניגוד עניינים", "שיחה קצרה על התיק, על לוחות הזמנים ועל הצד שאני מתבקש לייצג. לפני כל דבר אחר אני בודק שאין ניגוד עניינים."),
@@ -196,6 +301,7 @@ FAQ = [
 MEDIA = [
     ("כלכליסט", "\"הרבה מאוד פעמים אנליסטים חוטאים באופטימיות\": על הטיות בהערכות שווי", "https://www.calcalist.co.il/markets/articles/0,7340,L-3743879,00.html"),
     ("TheMarker", "\"כוחה של ברירת המחדל\": טור על כלכלה התנהגותית", "https://themarker.com/opinion/1.3060700"),
+    ("כלכליסט (CTech)", "The dark side of an economic crisis among technology companies: על נזק כלכלי למשקיעים בחברות פרטיות", "https://www.calcalistech.com/ctechnews/article/byvbxk2fq"),
     ("גלובס", "\"הקורונה עומדת להראות מי עשה פוילישטיקים\": על זיהוי הונאות חשבונאיות", "https://www.globes.co.il/news/article.aspx?did=1001334148"),
     ("מעריב", "סקר משקיעי הון סיכון: תחזיות להשקעות טכנולוגיות בישראל", "https://www.maariv.co.il/economy/israel/article-1136988"),
     ("Palgrave Macmillan", "Valuations of Early-Stage Companies and Disruptive Technologies (2020)", BOOK_URL),
@@ -219,7 +325,7 @@ def build_hub():
 
     proof_html = "".join(f"""<article class="card{' featured' if p['featured'] else ''}">
 <h3>{E(p['title'])}</h3><div class="meta">{E(p['meta'])}</div><p>{E(p['text'])}</p>
-<div class="result">{E(p['result'])}</div><a class="more" href="{p['url']}">לפרטי התיק</a></article>""" for p in PROOF)
+<div class="result">{E(p['result'])}</div><div class="links">{links_html(p['links'])}</div></article>""" for p in PROOF)
 
     areas_html = "".join(f"""<article class="area"><span class="tag">{E(t)}</span><h3>{E(h)}</h3><p>{E(p)}</p>
 <ul>{''.join(f'<li>{E(x)}</li>' for x in items)}</ul></article>""" for t, h, p, items in AREAS)
@@ -246,7 +352,7 @@ def build_hub():
 
 <section id="proof" aria-labelledby="proof-t"><div class="wrap">
 <h2 id="proof-t">חוות דעת שהוגשו לבתי משפט</h2>
-<p class="prose" style="color:var(--muted)">מבחר תיקים שבהם הכנתי חוות דעת. הפרטים מבוססים על פרסומים ופסקי דין פומביים, או מוצגים בלי שם הלקוח.</p>
+<p class="prose" style="color:var(--muted)">מבחר תיקים שבהם הכנתי חוות דעת. כשהתיק פומבי, מצורף קישור לפסק הדין או לפרסום. תיקים שאינם פומביים מוצגים בלי שם הלקוח.</p>
 <div class="proof">{proof_html}</div>
 </div></section>
 
@@ -275,8 +381,8 @@ def build_hub():
 <li><strong>מומחה מטעם בית המשפט:</strong> רשום ברשימת המומחים של בית המשפט המחוזי</li>
 <li><strong>השכלה:</strong> דוקטורט בכלכלה התנהגותית ו-MBA בהתמחות מימון. חוקר אורח (Visiting Scholar) באוניברסיטת ניו יורק</li>
 <li><strong>אקדמיה:</strong> מרצה לכלכלה התנהגותית באוניברסיטת רייכמן. בעבר ראש בית הספר לניהול במרכז האקדמי ויצו חיפה, ומרצה למימון, ניתוח ניירות ערך והערכות שווי</li>
-<li><strong>שוק ההון:</strong> מוביל את פעילות Frost &amp; Sullivan בישראל, כולל אנליזות על חברות ציבוריות. בעבר כלכלן ראשי בחברה הנסחרת בנאסד"ק</li>
-<li><strong>רישוי:</strong> בעל רישיון מרשות ניירות ערך</li>
+<li><strong>שוק ההון:</strong> סגן נשיא ומנכ"ל Frost &amp; Sullivan ישראל, כולל אנליזות על חברות ציבוריות. בעבר כלכלן ראשי בחברה הנסחרת בנאסד"ק</li>
+<li><strong>רישוי:</strong> בעל רישיון יועץ השקעות מטעם רשות ניירות ערך</li>
 </ul>
 </div>
 <img class="portrait" src="/assets/tiran-rothman-portrait.jpg" alt="ד&quot;ר טיראן רוטמן, מומחה כלכלי" width="360" height="450" loading="lazy">
@@ -292,15 +398,7 @@ def build_hub():
 <ul class="media">{media_html}</ul>
 </div></section>
 
-<section id="contact" aria-labelledby="contact-t"><div class="wrap"><div class="contact">
-<h2 id="contact-t">יש לכם תיק שצריך בו מומחה כלכלי?</h2>
-<p>ספרו לי בקצרה על ההליך, על הצד שאתם מייצגים ועל לוחות הזמנים. אחזור אליכם לשיחת היכרות קצרה, ואבדוק קודם שאין ניגוד עניינים.</p>
-<ul class="lines">
-<li><a class="btn btn-main" href="mailto:{EMAIL}?subject={quote('פנייה בנושא חוות דעת כלכלית')}">{EMAIL}</a></li>
-<li><a class="btn btn-ghost" href="https://wa.me/{WA}" rel="noopener">וואטסאפ {WA_DISPLAY}</a></li>
-<li><a class="btn btn-ghost" href="{LINKEDIN}" rel="noopener">LinkedIn</a></li>
-</ul>
-</div></div></section>
+{contact_html()}
 """
 
     graph = [
@@ -324,6 +422,56 @@ def build_hub():
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, "w", encoding="utf-8").write(shell(path, title, desc, body, graph))
     return path
+
+
+def build_cases():
+    paths = []
+    for c in CASES:
+        path = f"/he/expert-opinion/cases/{c['slug']}/"
+        title = f"{c['title']} | חוות דעת כלכלית של ד\"ר טיראן רוטמן"
+        desc = f"{c['short']}: {c['question']} {c['result']}"[:300]
+        src_html = "".join(f'<li><a href="{u}" rel="noopener">{E(t)}</a></li>' for t, u in c["sources"])
+        others = "".join(f'<li><a href="/he/expert-opinion/cases/{o["slug"]}/">{E(o["title"])}</a></li>' for o in CASES if o is not c)
+        status = "פסק דין" if c["kind"] == "ruling" else "בקשה שהוגשה, ההליך מתנהל"
+        body = f"""
+<div class="hero"><div class="wrap">
+<p class="crumbs"><a href="/he/">ד"ר טיראן רוטמן</a> / <a href="/he/expert-opinion/">חוות דעת כלכלית לבית משפט</a> / {E(c['short'])}</p>
+<h1 style="font-size:clamp(1.8rem,4vw,2.7rem)">{E(c['title'])}</h1>
+<p class="lead">{E(c['meta'])}</p>
+</div></div>
+<section><div class="wrap prose case-body">
+<ul class="case-facts">
+<li><strong>תפקיד</strong>{E(c['side'])}</li>
+<li><strong>סטטוס</strong>{E(status)}</li>
+<li><strong>המומחה</strong>ד"ר טיראן רוטמן</li>
+</ul>
+<h2>הרקע</h2><p>{E(c['background'])}</p>
+<h2>השאלה הכלכלית</h2><p>{E(c['question'])}</p>
+<h2>השיטה וחוות הדעת</h2><p>{E(c['method'])}</p>
+<h2>מה קרה</h2><p>{E(c['outcome'])}</p>
+<p class="case-result">{E(c['result'])}</p>
+<h2>מקורות</h2><ul>{src_html}</ul>
+<p class="disclaimer">הפרטים בעמוד מבוססים על המקורות הפומביים המקושרים. הם אינם מתיימרים לסכם את מלוא טענות הצדדים או את ההליך כולו.</p>
+<h2>תיקים נוספים</h2><ul class="more-cases">{others}<li><a href="/he/expert-opinion/">כל תחומי חוות הדעת</a></li></ul>
+</div></section>
+{contact_html()}
+"""
+        graph = [
+            PERSON,
+            {"@type": "Article", "@id": DOMAIN + path + "#article", "headline": c["title"], "description": desc,
+             "inLanguage": "he", "author": {"@id": PERSON_ID}, "about": {"@type": "Thing", "name": c["short"]},
+             "mainEntityOfPage": DOMAIN + path, "dateModified": TODAY,
+             "citation": [u for _, u in c["sources"]], "isPartOf": {"@id": DOMAIN + "/he/expert-opinion/#webpage"}},
+            {"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "ד\"ר טיראן רוטמן", "item": DOMAIN + "/he/"},
+                {"@type": "ListItem", "position": 2, "name": "חוות דעת כלכלית לבית משפט", "item": DOMAIN + "/he/expert-opinion/"},
+                {"@type": "ListItem", "position": 3, "name": c["short"], "item": DOMAIN + path}]},
+        ]
+        out = os.path.join(ROOT, path.strip("/"), "index.html")
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        open(out, "w", encoding="utf-8").write(shell(path, title, desc, body, graph))
+        paths.append(path)
+    return paths
 
 
 def update_sitemap(paths):
@@ -354,7 +502,7 @@ def update_llms(paths):
 
 
 if __name__ == "__main__":
-    built = [build_hub()]
+    built = [build_hub()] + build_cases()
     update_sitemap(built)
     update_llms(built)
     print("built", built)

@@ -39,3 +39,9 @@ Distinguish published research and books from advisory services and from the for
 - Dr. Tiran Rothman is an economic expert witness in Israel: securities class actions (event studies), derivative actions, appraisal remedy (Companies Law s.338), unjust enrichment and cartel damages, consumer class actions (deceptive pricing, behavioral economics) and valuation disputes. Listed on the district court's roster of court-appointed experts. Works for plaintiffs, defendants and the court.
 - Case example: class action against Purple Biotech (Nasdaq: PPBT) dismissed in June 2024 by the Tel Aviv Economic Court; the court accepted his expert opinion in full.
 - Related firm site: https://b-economics.com/ (BEconomics: behavioral economics and consulting)
+- Public case studies (Hebrew):
+  - תביעה ייצוגית נגד לוינסקי-עופר: https://tiranrothman.com/he/expert-opinion/cases/levinsky-ofer/ (הבקשה אושרה בחלקה. בית המשפט לא קיבל את הטענה שניתוח האירוע אינו שמיש.)
+  - בקשה לייצוגית נגד נופר: https://tiranrothman.com/he/expert-opinion/cases/nofar-energy/ (השפעת ההודעה על המניה נאמדה בכ-4.3%. ההליך מתנהל.)
+  - סעד הערכה באלרוב נדל"ן ומלונאות: https://tiranrothman.com/he/expert-opinion/cases/alrov-appraisal/ (שווי הוגן של כ-357.94 ש"ח למניה, כ-11% מעל התמורה ששולמה.)
+  - ייצוגית בתחום התחרות נגד סאני: https://tiranrothman.com/he/expert-opinion/cases/sunny-samsung/ (חוות הדעת: ההתנהלות מסוגלת לצמצם את היבוא המקביל ולשמר מחירים גבוהים.)
+  - ייצוגית בעקבות טעות בדוחות: https://tiranrothman.com/he/expert-opinion/cases/bol-amir/ (ירידה של כ-11% ביחס למדד ת"א 125, שיוחסה לדיווח על הטעות.)
