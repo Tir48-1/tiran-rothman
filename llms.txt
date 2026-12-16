@@ -37,9 +37,10 @@ Distinguish published research and books from advisory services and from the for
 ## Hebrew: economic expert opinions (חוות דעת כלכלית לבית משפט)
 - Main page: https://tiranrothman.com/he/expert-opinion/
 - Dr. Tiran Rothman is an economic expert witness in Israel: securities class actions (event studies), derivative actions, appraisal remedy (Companies Law s.338), unjust enrichment and cartel damages, consumer class actions (deceptive pricing, behavioral economics) and valuation disputes. Listed on the district court's roster of court-appointed experts. Works for plaintiffs, defendants and the court.
-- Case example: class action against Purple Biotech (Nasdaq: PPBT) dismissed in June 2024 by the Tel Aviv Economic Court; the court accepted his expert opinion in full.
+- Case example: CA 23821-02-17 Hayut v. Kitov Pharma (now Purple Biotech, Nasdaq: PPBT), Tel Aviv District Court, Economic Division, Judge Magen Altuvia, 19 June 2024: class action certification denied; the court wrote that it accepts Dr. Rothman's expert opinion and rejected the plaintiffs' expert. Ruling: https://www.fwmk-law.co.il/wp-content/uploads/2024/06/W6026182-V001_LAW.pdf
 - Related firm site: https://b-economics.com/ (BEconomics: behavioral economics and consulting)
 - Public case studies (Hebrew):
+  - ייצוגית נגד כיטוב פארמה נדחתה: https://tiranrothman.com/he/expert-opinion/cases/kitov-purple-biotech/ (הבקשה נדחתה. בית המשפט קיבל את חוות הדעת של ד"ר רוטמן ודחה את חוות הדעת שכנגד.)
   - תביעה ייצוגית נגד לוינסקי-עופר: https://tiranrothman.com/he/expert-opinion/cases/levinsky-ofer/ (הבקשה אושרה בחלקה. בית המשפט לא קיבל את הטענה שניתוח האירוע אינו שמיש.)
   - בקשה לייצוגית נגד נופר: https://tiranrothman.com/he/expert-opinion/cases/nofar-energy/ (השפעת ההודעה על המניה נאמדה בכ-4.3%. ההליך מתנהל.)
   - סעד הערכה באלרוב נדל"ן ומלונאות: https://tiranrothman.com/he/expert-opinion/cases/alrov-appraisal/ (שווי הוגן של כ-357.94 ש"ח למניה, כ-11% מעל התמורה ששולמה.)

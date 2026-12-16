@@ -140,3 +140,6 @@ footer a{color:var(--muted)}
 .case-result{border-inline-start:3px solid var(--good);padding:6px 16px;color:var(--ink);font-weight:600;margin:24px 0}
 .disclaimer{font-size:.85rem;color:var(--muted);margin-top:28px}
 .more-cases{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+blockquote.q{margin:12px 0;padding:14px 20px;background:var(--panel);border:1px solid var(--line);border-inline-start:3px solid var(--accent);border-radius:12px}
+blockquote.q p{margin:0 0 4px;color:var(--ink);font-size:1.05rem}
+blockquote.q cite{font-style:normal;font-size:.85rem;color:var(--muted)}
