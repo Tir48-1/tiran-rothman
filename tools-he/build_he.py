@@ -152,7 +152,7 @@ def shell(path, title, desc, body, ld_graph):
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <link rel="canonical" href="{canonical}">
 {alt_html(path)}
-<meta property="og:type" content="profile">
+<meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
 <meta property="og:site_name" content="Tiran Rothman">
 <meta property="og:title" content="{E(title)}">
