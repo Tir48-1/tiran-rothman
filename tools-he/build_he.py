@@ -130,7 +130,7 @@ PERSON = {
     "email": "mailto:" + EMAIL,
     "worksFor": {"@type": "Organization", "name": "BEconomics", "url": BE + "/"},
     "alumniOf": [{"@type": "CollegeOrUniversity", "name": "University of Haifa"}],
-    "knowsAbout": ["חוות דעת כלכלית", "עד מומחה כלכלי", "תביעות ייצוגיות", "Event Study", "תביעה נגזרת",
+    "knowsAbout": ["חוות דעת כלכלית", "עד מומחה כלכלי", "תביעות ייצוגיות", "תובענות ייצוגיות", "Event Study", "ניתוח אירוע", "הערכות שווי", "תביעה נגזרת",
                    "סעד הערכה", "הערכות שווי", "עשיית עושר ולא במשפט", "כלכלה התנהגותית", "Economic expert witness",
                    "Securities class actions", "Business valuation", "Behavioral economics"],
     "sameAs": [LINKEDIN, BE + "/", BE + "/about-us/", "https://www.researchgate.net/profile/Tiran-Rothman-2",
@@ -355,7 +355,7 @@ MEDIA = [
 def build_hub():
     path = "/he/expert-opinion/"
     title = "חוות דעת כלכלית לבית משפט ולתובענות ייצוגיות | ד\"ר טיראן רוטמן"
-    desc = ("ד\"ר טיראן רוטמן, מומחה כלכלי לחוות דעת בבתי משפט: תביעות ייצוגיות, Event Study, "
+    desc = ("ד\"ר טיראן רוטמן, מומחה כלכלי לחוות דעת בבתי משפט: תובענות ייצוגיות, ניתוח אירוע (Event Study), "
             "תביעות נגזרות, סעד הערכה ותביעות צרכניות. מטעם תובעים, נתבעים ובית המשפט.")
 
     creds = [
@@ -381,7 +381,7 @@ def build_hub():
 <div class="hero"><div class="wrap">
 <p class="crumbs"><a href="/he/">ד"ר טיראן רוטמן</a> / חוות דעת כלכלית לבית משפט</p>
 <h1>חוות דעת כלכלית לבית משפט</h1>
-<p class="lead">ד"ר טיראן רוטמן הוא מומחה כלכלי ועד מומחה בתובענות ייצוגיות, תביעות נגזרות, סעד הערכה וסכסוכי שווי, עם יותר מעשרים שנות ניסיון בכלכלה, מימון והערכות שווי. חוות דעת מטעם תובעים, מטעם נתבעים, וכמומחה מטעם בית המשפט. בית המשפט המחוזי קיבל את חוות דעתו בתיק כיטוב פארמה.</p>
+<p class="lead">ד"ר טיראן רוטמן (Ph.D., MBA) הוא מומחה כלכלי ועד מומחה בתובענות ייצוגיות, תביעות נגזרות, סעד הערכה וסכסוכי שווי, עם יותר מעשרים שנות ניסיון בכלכלה, מימון והערכות שווי. חוות דעת מטעם תובעים, מטעם נתבעים, וכמומחה מטעם בית המשפט. בית המשפט המחוזי קיבל את חוות דעתו בתיק כיטוב פארמה.</p>
 <p class="phone-line">טלפון: <a href="tel:+972526645234">052-6645234</a> · אימייל: <a href="mailto:tiran@b-economics.com">tiran@b-economics.com</a></p>
 <div class="btns"><a class="btn btn-main" href="#contact">שיחת היכרות על התיק</a><a class="btn btn-ghost" href="#proof">חוות דעת שהוגשו</a></div>
 <ul class="creds">{creds_html}</ul>
@@ -419,7 +419,7 @@ def build_hub():
 
 <section aria-labelledby="who-t"><div class="wrap split">
 <div>
-<h2 id="who-t">ד"ר טיראן רוטמן</h2>
+<h2 id="who-t">ד"ר טיראן רוטמן (Ph.D., MBA)</h2>
 <p style="color:var(--muted)">כלכלן, מייסד <a href="{BE}/">BEconomics</a> ומחבר הספר <a href="{BOOK_URL}" rel="noopener">Valuations of Early-Stage Companies and Disruptive Technologies</a> (Palgrave Macmillan, 2020). עוסק בהערכות שווי, אומדן נזק וכלכלה התנהגותית יותר משני עשורים.</p>
 <ul class="facts">
 <li><strong>מומחה מטעם בית המשפט:</strong> רשום ברשימת המומחים של בית המשפט המחוזי</li>

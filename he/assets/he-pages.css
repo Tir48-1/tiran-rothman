@@ -186,3 +186,6 @@ blockquote.q cite{font-style:normal;font-size:.85rem;color:var(--muted)}
 .video-card strong{font-size:15px;line-height:1.4}
 .video-card span{font-size:13px;opacity:.7}
 .phone-line{font-size:1.05rem;color:var(--muted);margin:6px 0 18px}.phone-line a{font-weight:700}
+.book-cover.vb{background:linear-gradient(160deg,#1a1a1a,#2b2b2b 55%,#c8102e)}
+.book-cover.vb b{font-size:1.15rem;font-family:Georgia,serif;direction:ltr;text-align:left}
+.book-cover.vb span{direction:ltr;text-align:left}

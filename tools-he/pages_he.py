@@ -241,33 +241,56 @@ def research():
         "מחקר ופרסומים")
 
 
+AMAZON_URL = "https://www.amazon.com/dp/3030388468"
+
+
 def home():
     path = "/he/"
-    title = "ד\"ר טיראן רוטמן | כלכלן, מומחה לחוות דעת כלכליות והערכות שווי"
-    desc = ("ד\"ר טיראן רוטמן, כלכלן, משקיע וחוקר כלכלה התנהגותית: חוות דעת כלכליות לבתי משפט, הערכות שווי, "
-            "הרצאות, והספר \"חופש כלכלי\" (הוצאת מטר).")
+    title = "ד\"ר טיראן רוטמן | מומחה פיננסי, חוות דעת כלכליות והערכות שווי"
+    desc = ("ד\"ר טיראן רוטמן, מומחה פיננסי וכלכלן: חוות דעת כלכליות לבתי משפט ולתובענות ייצוגיות, "
+            "ניתוח אירוע (Event Study) והערכות שווי. מחבר ספר על הערכות שווי.")
     areas = [
-        ("/he/expert-opinion/", "חוות דעת כלכליות לבית משפט", "עד מומחה בתביעות ייצוגיות, תביעות נגזרות, סעד הערכה וסכסוכי שווי."),
-        ("/he/valuation/", "הערכות שווי", "חברות צעירות, טכנולוגיות משבשות, תרחישים ומבני מימון."),
-        ("/he/behavioral-finance/", "כלכלה התנהגותית", "התנהגות משקיעים, הטיות, סיכון וקבלת החלטות בתנאי אי ודאות."),
-        ("/he/speaking/", "הרצאות", "כלכלה התנהגותית, חופש כלכלי, פסיכולוגיה של השקעות וקבלת החלטות."),
+        ("/he/expert-opinion/", "חוות דעת כלכליות לבית משפט", "תובענות ייצוגיות, ניתוח אירוע (Event Study), תביעות נגזרות, סעד הערכה ואומדן נזק."),
+        ("/he/valuation/", "הערכות שווי", "חברות פרטיות וציבוריות, חברות צעירות וטכנולוגיות משבשות, תרחישים ומבני מימון."),
+        ("/he/behavioral-finance/", "כלכלה התנהגותית ושוק ההון", "התנהגות משקיעים, הטיות בהערכות שווי, סיכון וקבלת החלטות."),
+        ("/he/speaking/", "הרצאות", "שוק ההון, השקעות, הערכות שווי ופסיכולוגיה של כסף."),
     ]
     areas_html = "".join(f'<a href="{h}"><h3>{E(t)}</h3><p>{E(d)}</p></a>' for h, t, d in areas)
     facts = [
-        ("ספר שפורסם", "Valuations of Early-Stage Companies and Disruptive Technologies, Palgrave Macmillan, 2020"),
-        ("מאמרים ופרסומים", "28 פרסומים אקדמיים, בהם מאמרים ופרקים בספרים, בכלכלה התנהגותית ובשוק ההון"),
+        ("ספר על הערכות שווי", "Valuations of Early-Stage Companies and Disruptive Technologies, Palgrave Macmillan, 2020"),
         ("מומחה מטעם בית המשפט", "רשום ברשימת המומחים של בית המשפט המחוזי"),
-        ("אקדמיה", "מרצה לכלכלה התנהגותית באוניברסיטת רייכמן"),
+        ("שוק ההון", "סגן נשיא ומנכ\"ל Frost & Sullivan ישראל, בעל רישיון יועץ השקעות"),
+        ("מאמרים ופרסומים", "28 פרסומים אקדמיים במימון, שוק ההון וכלכלה התנהגותית"),
+        ("אקדמיה", "מרצה באוניברסיטת רייכמן"),
         ("הכרה", "TheMarker 40 Under 40, 2018"),
     ]
     facts_html = "".join(f"<li><strong>{E(a)}:</strong> {E(b_)}</li>" for a, b_ in facts)
     body = f"""
 <div class="hero"><div class="wrap">
-<p class="crumbs">ד"ר טיראן רוטמן</p>
-<h1>כלכלה. שווקים. החלטות.</h1>
-<p class="lead">ד"ר טיראן רוטמן, כלכלן, משקיע וחוקר כלכלה התנהגותית. אני פועל במפגש שבין שווקים פיננסיים, הקצאת הון, הערכות שווי וקבלת החלטות אנושית, ומשלב מחקר אקדמי עם עבודה מעשית בהשקעות, בייעוץ, בחוות דעת לבתי משפט ובדירקטוריונים.</p>
+<p class="crumbs">ד"ר טיראן רוטמן · Ph.D., MBA</p>
+<h1>מומחה פיננסי לחוות דעת כלכליות והערכות שווי</h1>
+<p class="lead">ד"ר טיראן רוטמן (Ph.D., MBA), כלכלן ומומחה פיננסי. מכין חוות דעת כלכליות לבתי משפט, הערכות שווי וניתוחי שוק ההון, ומשלב בהם ניסיון של יותר מעשרים שנה בהשקעות, מימון ושוק ההון.</p>
 <div class="btns"><a class="btn btn-main" href="/he/expert-opinion/">חוות דעת כלכלית לבית משפט</a><a class="btn btn-ghost" href="#contact">יצירת קשר</a></div>
 </div></div>
+
+<section aria-labelledby="eo-t"><div class="wrap">
+<div class="answer"><span class="kicker">חוות דעת כלכליות לבתי משפט</span>
+<h2 id="eo-t" style="font-size:1.45rem">חוות דעת כלכלית לתובענות ייצוגיות וניתוח אירוע (Event Study)</h2>
+<p>חוות דעת מטעם תובעים, מטעם נתבעים וכמומחה מטעם בית המשפט: ניתוח אירוע (Event Study) ותשואה חריגה בתובענות ייצוגיות בניירות ערך, אומדן נזק, סעד הערכה, תביעות נגזרות וסכסוכי שווי. בתיק כיטוב פארמה כתב השופט מגן אלטוביה בפסק הדין: "מקובלת עליי חוות הדעת של ד"ר רוטמן".</p>
+<p><a class="btn btn-main" href="/he/expert-opinion/">לעמוד חוות הדעת והתיקים</a></p>
+</div>
+</div></section>
+
+<section aria-labelledby="vbook-t"><div class="wrap book-box">
+<div class="book-cover vb"><b>Valuations of Early-Stage Companies and Disruptive Technologies</b><span>Tiran Rothman · Palgrave Macmillan</span></div>
+<div class="page-body">
+<span class="kicker">הספר של ד"ר רוטמן על הערכות שווי</span>
+<h2 id="vbook-t" style="margin-top:0">Valuations of Early-Stage Companies and Disruptive Technologies</h2>
+<p>ספר מקצועי על הערכת שווי של חברות צעירות וטכנולוגיות משבשות: מדעי החיים, סייבר ותקשורת. הספר יצא בהוצאת Palgrave Macmillan (קבוצת Springer Nature) ב-2020, והיה בין 100 הספרים הנמכרים ביותר באמזון בתחום הערכות השווי.</p>
+<p>הוא מחבר בין שיטות הערכה מקובלות (DCF, אופציות ריאליות, שיטת First Chicago) לבין ההטיות ההתנהגותיות שמשפיעות על משקיעים ויזמים בתהליך ההערכה.</p>
+<div class="btns"><a class="btn btn-main" href="{AMAZON_URL}" rel="noopener">לרכישה באמזון</a><a class="btn btn-ghost" href="{BOOK_URL}" rel="noopener">בהוצאה (Springer)</a></div>
+</div>
+</div></section>
 
 <section aria-labelledby="areas-t"><div class="wrap">
 <h2 id="areas-t">תחומי עיסוק</h2>
@@ -277,9 +300,9 @@ def home():
 <section id="about" aria-labelledby="about-t"><div class="wrap split">
 <div class="page-body">
 <h2 id="about-t" style="margin-top:0">אודות</h2>
-<p>ד"ר טיראן רוטמן הוא כלכלן, משקיע, חוקר ויועץ אסטרטגי העוסק בכלכלה התנהגותית, הערכות שווי, הון סיכון, שווקים פיננסיים וקבלת החלטות. עבודתו משלבת מחקר אקדמי עם ניסיון מעשי בגיוסי הון, השקעות, מודלים פיננסיים וייעוץ אסטרטגי.</p>
-<p>תחום מרכזי בעבודתו הוא כלכלה התנהגותית של השקעות: האופן שבו קשב, הטיות, השפעה חברתית, נקודות ייחוס ואי ודאות משפיעים על החלטות משקיעים ועל התנהגות שווקים. במקביל הוא עוסק בהערכת חברות צעירות וטכנולוגיות משבשות, תחום שעליו פרסם את הספר <a href="{BOOK_URL}" rel="noopener">Valuations of Early-Stage Companies and Disruptive Technologies</a> בהוצאת Palgrave Macmillan.</p>
-<p>הוא מכין חוות דעת כלכליות לבתי משפט, מטעם תובעים, נתבעים ובית המשפט, ובתיק כיטוב פארמה כתב השופט מגן אלטוביה בפסק הדין: "מקובלת עליי חוות הדעת של ד"ר רוטמן". הוא מייסד <a href="{BE}/">BEconomics</a>, סגן נשיא ומנכ"ל Frost &amp; Sullivan ישראל, ובעל רישיון יועץ השקעות מטעם רשות ניירות ערך.</p>
+<p>ד"ר טיראן רוטמן (Ph.D., MBA) הוא כלכלן ומומחה פיננסי העוסק בחוות דעת כלכליות לבתי משפט, הערכות שווי, שוק ההון והשקעות. הוא סגן נשיא ומנכ"ל Frost &amp; Sullivan ישראל, שם הוא מוביל אנליזות על חברות ציבוריות והערכות שווי לחברות טכנולוגיה, ובעל רישיון יועץ השקעות מטעם רשות ניירות ערך.</p>
+<p>הוא מכין חוות דעת כלכליות לבתי משפט, מטעם תובעים, נתבעים ובית המשפט, בעיקר בתובענות ייצוגיות בניירות ערך, תביעות נגזרות וסעד הערכה. על הערכות שווי כתב את הספר <a href="{AMAZON_URL}" rel="noopener">Valuations of Early-Stage Companies and Disruptive Technologies</a> בהוצאת Palgrave Macmillan.</p>
+<p>לצד העבודה הפיננסית הוא חוקר ומרצה בכלכלה התנהגותית: איך הטיות, קשב ואי ודאות משפיעים על משקיעים ועל מחירי מניות. זו הזווית שהוא מביא לחוות הדעת ולהערכות השווי. הוא מייסד <a href="{BE}/">BEconomics</a>.</p>
 <ul class="facts">{facts_html}</ul>
 </div>
 <img class="portrait" src="/assets/tiran-rothman-portrait.jpg" alt="ד&quot;ר טיראן רוטמן" width="360" height="450">
@@ -288,7 +311,7 @@ def home():
 <section aria-labelledby="book-t"><div class="wrap book-box">
 <div class="book-cover"><b>חופש כלכלי</b><span>ד"ר טיראן רוטמן · הוצאת מטר</span></div>
 <div class="page-body">
-<span class="kicker">ספר עתידי, הוצאת מטר, 2027</span>
+<span class="kicker">ספר חדש, הוצאת מטר, 2027</span>
 <h2 id="book-t" style="margin-top:0">חופש כלכלי</h2>
 <p>ספר על איך קונים זמן: כסף ככלי לקניית זמן, בחירה וחופש, ועל המלכודות ההתנהגותיות שמקשות עלינו להגיע לשם. הספר ייצא בהוצאת מטר, ומתוכנן לצאת ב-2027.</p>
 <a class="btn btn-ghost" href="/he/book/">על הספר</a>
@@ -307,6 +330,10 @@ def home():
         {"@type": "WebSite", "@id": DOMAIN + "/#website", "url": DOMAIN + "/", "name": "Dr. Tiran Rothman", "inLanguage": ["he", "en"]},
         {"@type": "ProfilePage", "@id": DOMAIN + path + "#webpage", "url": DOMAIN + path, "name": title,
          "description": desc, "inLanguage": "he", "mainEntity": {"@id": PERSON_ID}, "dateModified": TODAY},
+        {"@type": "Book", "@id": DOMAIN + "/#valuations-book", "name": "Valuations of Early-Stage Companies and Disruptive Technologies",
+         "author": {"@id": PERSON_ID}, "publisher": {"@type": "Organization", "name": "Palgrave Macmillan"},
+         "datePublished": "2020", "isbn": "9783030388461", "inLanguage": "en",
+         "sameAs": [BOOK_URL, AMAZON_URL]},
     ]
     write(path, b.shell(path, title, desc, body, graph))
     return path
