@@ -185,3 +185,4 @@ blockquote.q cite{font-style:normal;font-size:.85rem;color:var(--muted)}
 .video-card img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
 .video-card strong{font-size:15px;line-height:1.4}
 .video-card span{font-size:13px;opacity:.7}
+.phone-line{font-size:1.05rem;color:var(--muted);margin:6px 0 18px}.phone-line a{font-weight:700}
