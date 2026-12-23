@@ -128,8 +128,12 @@ PERSON = {
     "url": DOMAIN + "/he/",
     "image": DOMAIN + "/assets/tiran-rothman-portrait.jpg",
     "email": "mailto:" + EMAIL,
-    "worksFor": {"@type": "Organization", "name": "BEconomics", "url": BE + "/"},
-    "alumniOf": [{"@type": "CollegeOrUniversity", "name": "University of Haifa"}],
+    "worksFor": [{"@type": "Organization", "@id": BE + "/#org", "name": "BEconomics", "alternateName": ["B-Economics", "ביאקונומיקס"], "url": BE + "/", "founder": {"@id": PERSON_ID}},
+                 {"@type": "Organization", "name": "Frost & Sullivan Israel"}],
+    "alumniOf": [{"@type": "CollegeOrUniversity", "name": "University of Haifa"}, {"@type": "CollegeOrUniversity", "name": "Reichman University (IDC Herzliya)"}],
+    "affiliation": [{"@type": "CollegeOrUniversity", "name": "Reichman University"}, {"@type": "CollegeOrUniversity", "name": "New York University Stern School of Business"}],
+    "hasCredential": {"@type": "EducationalOccupationalCredential", "credentialCategory": "license", "name": "רישיון יועץ השקעות", "recognizedBy": {"@type": "Organization", "name": "רשות ניירות ערך"}},
+    "telephone": "+972526645234",
     "knowsAbout": ["חוות דעת כלכלית", "עד מומחה כלכלי", "תביעות ייצוגיות", "תובענות ייצוגיות", "Event Study", "ניתוח אירוע", "הערכות שווי", "תביעה נגזרת",
                    "סעד הערכה", "הערכות שווי", "עשיית עושר ולא במשפט", "כלכלה התנהגותית", "Economic expert witness",
                    "Securities class actions", "Business valuation", "Behavioral economics"],
@@ -352,6 +356,16 @@ MEDIA = [
 ]
 
 
+def cases_table_html():
+    rows = ""
+    for c in CASES:
+        parts = [x.strip() for x in c["meta"].split("·")]
+        rows += (f'<tr><td><a href="/he/expert-opinion/cases/{c["slug"]}/">{E(c["short"])}</a></td>'
+                 f'<td>{E(parts[0])}</td><td>{E(" · ".join(parts[1:]))}</td><td>{E(c["side"])}</td><td>{E(c["result"])}</td></tr>')
+    return ('<div class="table-wrap"><table class="cases-table"><caption>תיקים שבהם הוגשה חוות דעת של ד"ר רוטמן</caption>'
+            '<thead><tr><th>תיק</th><th>מספר ההליך</th><th>בית המשפט ומועד</th><th>מטעם</th><th>תוצאה</th></tr></thead>'
+            f'<tbody>{rows}</tbody></table></div>')
+
 def build_hub():
     path = "/he/expert-opinion/"
     title = "חוות דעת כלכלית לבית משפט ולתובענות ייצוגיות | ד\"ר טיראן רוטמן"
@@ -398,6 +412,8 @@ def build_hub():
 <h2 id="proof-t">חוות דעת שהוגשו לבתי משפט</h2>
 <p class="prose" style="color:var(--muted)">מבחר תיקים שבהם הכנתי חוות דעת. כשהתיק פומבי, מצורף קישור לפסק הדין או לפרסום. תיקים שאינם פומביים מוצגים בלי שם הלקוח.</p>
 <div class="proof">{proof_html}</div>
+{cases_table_html()}
+<p class="prose"><a href="/he/expert-opinion/event-study/">איך בונים ניתוח אירוע (Event Study) לתובענה ייצוגית בניירות ערך: המתודולוגיה המלאה</a></p>
 </div></section>
 
 <section aria-labelledby="areas-t"><div class="wrap">
@@ -423,9 +439,10 @@ def build_hub():
 <p style="color:var(--muted)">כלכלן, מייסד <a href="{BE}/">BEconomics</a> ומחבר הספר <a href="{BOOK_URL}" rel="noopener">Valuations of Early-Stage Companies and Disruptive Technologies</a> (Palgrave Macmillan, 2020). עוסק בהערכות שווי, אומדן נזק וכלכלה התנהגותית יותר משני עשורים.</p>
 <ul class="facts">
 <li><strong>מומחה מטעם בית המשפט:</strong> רשום ברשימת המומחים של בית המשפט המחוזי</li>
-<li><strong>השכלה:</strong> דוקטורט בכלכלה התנהגותית ו-MBA בהתמחות מימון. חוקר אורח (Visiting Scholar) באוניברסיטת ניו יורק</li>
-<li><strong>אקדמיה:</strong> מרצה לכלכלה התנהגותית באוניברסיטת רייכמן. בעבר ראש בית הספר לניהול במרכז האקדמי ויצו חיפה, ומרצה למימון, ניתוח ניירות ערך והערכות שווי</li>
-<li><strong>שוק ההון:</strong> סגן נשיא ומנכ"ל Frost &amp; Sullivan ישראל, כולל אנליזות על חברות ציבוריות. בעבר כלכלן ראשי בחברה הנסחרת בנאסד"ק</li>
+<li><strong>השכלה:</strong> דוקטורט בכלכלה (אוניברסיטת חיפה), תואר שני במימון (המרכז הבינתחומי הרצליה), ועמית מחקר במחלקה למימון בבית הספר למנהל עסקים Stern באוניברסיטת ניו יורק. פרסי הצטיינות במחקר, אוניברסיטת חיפה</li>
+<li><strong>אקדמיה:</strong> מרצה לכלכלה התנהגותית באוניברסיטת רייכמן. בעבר מרצה בכיר, יו"ר ועדת המחקר וחבר המועצה האקדמית במרכז האקדמי ויצו חיפה, ועמית הוראה בחוג לכלכלה באוניברסיטת חיפה</li>
+<li><strong>שוק ההון:</strong> סגן נשיא ומנכ"ל Frost &amp; Sullivan ישראל, כולל אנליזות על חברות ציבוריות. בעבר כלכלן ראשי בקבוצת אמפל (נאסד"ק: AMPL) ומייסד שותף של חברת הייעוץ במדעי החיים Bioassociate. מעריך שווי ואנליסט לחברות רבות בארץ ובחו"ל, בהן חברות רבות במדעי החיים</li>
+<li><strong>הון סיכון:</strong> חבר דירקטוריון במספר חברות טכנולוגיה צעירות ומשקיע אנג'ל בסטארטאפים</li>
 <li><strong>רישוי:</strong> בעל רישיון יועץ השקעות מטעם רשות ניירות ערך</li>
 </ul>
 </div>
