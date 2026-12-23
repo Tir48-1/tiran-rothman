@@ -252,7 +252,8 @@ CASES = [
      "method": "אמידת השפעת ההודעה על מחיר המניה, שנאמדה בכ-4.3%. בנוסף נותח הדפוס ההתנהגותי של תזמון גילוי: חברות שמצמידות הודעה שלילית למידע חיובי כדי להסיט ממנה את תשומת הלב.",
      "outcome": "הבקשה הוגשה ביוני 2025. ההליך מתנהל.",
      "result": "השפעת ההודעה על המניה נאמדה בכ-4.3%. ההליך מתנהל.",
-     "sources": [("Ynet, יוני 2025", "https://www.ynet.co.il/economy/article/b1yxaurvex")]},
+     "sources": [("Ynet, יוני 2025", "https://www.ynet.co.il/economy/article/b1yxaurvex"),
+                 ("ספונסר: בקשה לתביעה ייצוגית נגד נופר אנרגיה", "https://www.sponser.co.il/Article.aspx?ArticleId=118721")]},
     {"slug": "alrov-appraisal", "kind": "filed",
      "title": "אלרוב: סעד הערכה אחרי הצעת רכש מלאה",
      "short": "סעד הערכה באלרוב נדל\"ן ומלונאות",
@@ -353,6 +354,13 @@ MEDIA = [
     ("מעריב", "סקר משקיעי הון סיכון: תחזיות להשקעות טכנולוגיות בישראל", "https://www.maariv.co.il/economy/israel/article-1136988"),
     ("Palgrave Macmillan", "Valuations of Early-Stage Companies and Disruptive Technologies (2020)", BOOK_URL),
     ("BrightTalk", "How to Value Start-ups and their Technologies from Cyber to Healthcare", "https://brighttalk.com/webcast/5562/547867"),
+    ("גלובס", "עוד צד של הבועה: איך קובעים את השווי של חברות הקנאביס", "https://www.globes.co.il/news/article.aspx?did=1001274238"),
+    ("גלובס", "\"שוק ההון זה לא משחק סכום אפס\": על הערכות שווי בגל ההנפקות", "https://www.globes.co.il/news/article.aspx?did=1001359889"),
+    ("גלובס", "פורטפוליו: ד\"ר טיראן רוטמן", "https://www.globes.co.il/news/article.aspx?did=1001242235"),
+    ("TheMarker", "המשולש האסטרטגי: מדע, תעשייה, טכנולוגיה (מגזין יועצים)", "https://www.themarker.com/labels/consultant/2020-10-28/ty-article-labels/0000017f-f88f-d460-afff-fbef06280000"),
+    ("mako", "שלוש רפורמות לממשלה החדשה: טור של ד\"ר רוטמן", "https://www.mako.co.il/finances-magazine/Article-ba0d736d98ac171027.htm"),
+    ("Frost & Sullivan", "Doing Business with the UAE", "https://www.frost.com/frost-perspectives/doing-business-with-the-uae-how-will-the-20-families-that-control-the-uae-economy-interact-with-their-new-ally-israel/"),
+    ("גיקטיים", "מיתוג אישי כיתרון של יזמים: ההיבט הפסיכולוגי", "https://www.geektime.co.il/founder-led-branding-seminar-2025/"),
 ]
 
 
@@ -443,6 +451,7 @@ def build_hub():
 <li><strong>אקדמיה:</strong> מרצה לכלכלה התנהגותית באוניברסיטת רייכמן. בעבר מרצה בכיר, יו"ר ועדת המחקר וחבר המועצה האקדמית במרכז האקדמי ויצו חיפה, ועמית הוראה בחוג לכלכלה באוניברסיטת חיפה</li>
 <li><strong>שוק ההון:</strong> סגן נשיא ומנכ"ל Frost &amp; Sullivan ישראל, כולל אנליזות על חברות ציבוריות. בעבר כלכלן ראשי בקבוצת אמפל (נאסד"ק: AMPL) ומייסד שותף של חברת הייעוץ במדעי החיים Bioassociate. מעריך שווי ואנליסט לחברות רבות בארץ ובחו"ל, בהן חברות רבות במדעי החיים</li>
 <li><strong>הון סיכון:</strong> חבר דירקטוריון במספר חברות טכנולוגיה צעירות ומשקיע אנג'ל בסטארטאפים</li>
+<li><strong>אנליזה:</strong> אנליסט ראשי בתוכנית האנליזה של הבורסה לתל אביב מטעם Frost &amp; Sullivan, ומוביל תוכנית הערכות שווי לחברות טכנולוגיה</li>
 <li><strong>רישוי:</strong> בעל רישיון יועץ השקעות מטעם רשות ניירות ערך</li>
 </ul>
 </div>
