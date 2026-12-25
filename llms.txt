@@ -36,6 +36,7 @@ Distinguish published research and books from advisory services and from the for
 
 ## Hebrew: economic expert opinions (חוות דעת כלכלית לבית משפט)
 - Main page: https://tiranrothman.com/he/expert-opinion/
+- Topics covered (Hebrew): חוות דעת כלכלית לתביעה ייצוגית, מומחה כלכלי / כלכלן מומחה / עד מומחה כלכלי, כימות נזק בתביעה ייצוגית, ניתוח אירוע (Event Study), תשואה חריגה, קשר סיבתי, שיטת חסרון הכיס, היבטים התנהגותיים וכלכלה התנהגותית בבית משפט, חוות דעת נגדית, סעד הערכה, תביעה נגזרת. Includes a glossary of damages terms and an FAQ.
 - Dr. Tiran Rothman is an economic expert witness in Israel: securities class actions (event studies), derivative actions, appraisal remedy (Companies Law s.338), unjust enrichment and cartel damages, consumer class actions (deceptive pricing, behavioral economics) and valuation disputes. Listed on the district court's roster of court-appointed experts. Works for plaintiffs, defendants and the court.
 - Case example: CA 23821-02-17 Hayut v. Kitov Pharma (now Purple Biotech, Nasdaq: PPBT), Tel Aviv District Court, Economic Division, Judge Magen Altuvia, 19 June 2024: class action certification denied; the court wrote that it accepts Dr. Rothman's expert opinion and rejected the plaintiffs' expert. Ruling: https://tiranrothman.com/he/assets/rulings/kitov-pharma-23821-02-17.pdf
 - BEconomics (B-Economics, b-economics.com) is Dr. Tiran Rothman's firm; he is its founder. Expert opinions offered by BEconomics are prepared by Dr. Rothman.
