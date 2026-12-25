@@ -10,7 +10,7 @@ from urllib.parse import quote
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOMAIN = "https://tiranrothman.com"
 BE = "https://b-economics.com"
-TODAY = datetime.date.today().isoformat()
+TODAY = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=2))).replace(microsecond=0).isoformat()
 E = html.escape
 
 
