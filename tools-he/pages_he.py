@@ -331,6 +331,7 @@ def home():
 
 <section aria-labelledby="media-t"><div class="wrap">
 <h2 id="media-t">בתקשורת ובפרסומים</h2>
+{b.outlets_html()}
 <ul class="media">{''.join(f'<li><span class="src">{E(s)}</span><a href="{u}" rel="noopener">{E(t)}</a></li>' for s, t, u in b.MEDIA)}
 <li><span class="src">TheMarker</span><a href="https://www.themarker.com/magazine/2018-11-05/ty-article-static/0000017f-db7f-d856-a37f-ffff00760000" rel="noopener">40 Under 40, 2018</a></li></ul>
 </div></section>

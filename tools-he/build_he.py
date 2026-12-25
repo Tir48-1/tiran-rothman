@@ -183,7 +183,8 @@ def shell(path, title, desc, body, ld_graph):
 {body}
 </main>
 <footer><div class="wrap">
-<span>© {datetime.date.today().year} ד"ר טיראן רוטמן. כל הזכויות שמורות.</span>
+<span>© <span class="yr">{datetime.date.today().year}</span> ד"ר טיראן רוטמן. כל הזכויות שמורות.</span>
+<script>document.querySelectorAll(".yr").forEach(e=>e.textContent=new Date().getFullYear())</script>
 <span><a href="/he/">דף הבית</a> · <a href="{BE}/">BEconomics: כלכלה התנהגותית וייעוץ</a> · <a href="/">English</a></span>
 </div></footer>
 </body>
@@ -385,6 +386,11 @@ FAQ = [
      "תלוי בהיקף הנתונים ובמורכבות השאלה. חוות דעת לשלב הבקשה לאישור תביעה ייצוגית לוקחת בדרך כלל כמה שבועות. כדאי לפנות מוקדם, כדי שיהיה זמן לבדיקות חוסן ולא רק לחישוב."),
 ]
 
+OUTLETS = ["TheMarker", "גלובס", "כלכליסט", "ynet", "מעריב", "ערוץ 10", "mako", "גיקטיים", "Palgrave Macmillan"]
+
+def outlets_html():
+    return '<p class="seen-k">הופיע ופרסם ב:</p><ul class="outlets" aria-label="כלי תקשורת">' + "".join(f"<li>{E(o)}</li>" for o in OUTLETS) + "</ul>"
+
 MEDIA = [
     ("כלכליסט", "\"הרבה מאוד פעמים אנליסטים חוטאים באופטימיות\": על הטיות בהערכות שווי", "https://www.calcalist.co.il/articles/0,7340,L-3743879,00.html"),
     ("TheMarker", "\"כוחה של ברירת המחדל\": טור על כלכלה התנהגותית", "https://themarker.com/opinion/1.3060700"),
@@ -529,6 +535,7 @@ def build_hub():
 
 <section aria-labelledby="media-t"><div class="wrap">
 <h2 id="media-t">בתקשורת ובפרסומים</h2>
+{outlets_html()}
 <ul class="media">{media_html}</ul>
 </div></section>
 
