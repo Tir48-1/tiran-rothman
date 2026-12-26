@@ -129,7 +129,7 @@ PERSON = {
     "image": DOMAIN + "/assets/tiran-rothman-portrait.jpg",
     "email": "mailto:" + EMAIL,
     "worksFor": [{"@type": "Organization", "@id": BE + "/#org", "name": "BEconomics", "alternateName": ["B-Economics", "ביאקונומיקס"], "url": BE + "/", "founder": {"@id": PERSON_ID}},
-                 {"@type": "Organization", "name": "Frost & Sullivan Israel"}],
+                 {"@type": "Organization", "name": "Frost & Sullivan"}],
     "alumniOf": [{"@type": "CollegeOrUniversity", "name": "University of Haifa"}, {"@type": "CollegeOrUniversity", "name": "Reichman University (IDC Herzliya)"}],
     "affiliation": [{"@type": "CollegeOrUniversity", "name": "Reichman University"}, {"@type": "CollegeOrUniversity", "name": "New York University Stern School of Business"}],
     "hasCredential": {"@type": "EducationalOccupationalCredential", "credentialCategory": "license", "name": "רישיון יועץ השקעות", "recognizedBy": {"@type": "Organization", "name": "רשות ניירות ערך"}},
@@ -519,7 +519,7 @@ def build_hub():
 <li><strong>מומחה מטעם בית המשפט:</strong> רשום ברשימת המומחים של בית המשפט המחוזי</li>
 <li><strong>השכלה:</strong> דוקטור לכלכלה, התמחות במימון התנהגותי. MBA במימון. עמית מחקר במחלקה למימון בבית הספר למנהל עסקים Stern באוניברסיטת ניו יורק. פרסי הצטיינות במחקר, אוניברסיטת חיפה</li>
 <li><strong>אקדמיה:</strong> מרצה לכלכלה התנהגותית באוניברסיטת רייכמן. בעבר מרצה בכיר, יו"ר ועדת המחקר וחבר המועצה האקדמית במרכז האקדמי ויצו חיפה, ועמית הוראה בחוג לכלכלה באוניברסיטת חיפה</li>
-<li><strong>שוק ההון:</strong> סגן נשיא ומנכ"ל Frost &amp; Sullivan ישראל, כולל אנליזות על חברות ציבוריות. בעבר כלכלן ראשי בקבוצת אמפל (נאסד"ק: AMPL) ומייסד שותף של חברת הייעוץ במדעי החיים Bioassociate. מעריך שווי ואנליסט לחברות רבות בארץ ובחו"ל, בהן חברות רבות במדעי החיים</li>
+<li><strong>שוק ההון:</strong> סגן נשיא בכיר (EVP) ב-Frost &amp; Sullivan, אחראי על השקעות ופיתוח עסקי גלובלי. בעבר מנכ"ל Frost &amp; Sullivan ישראל, כולל אנליזות על חברות ציבוריות. בעבר כלכלן ראשי בקבוצת אמפל (נאסד"ק: AMPL) ומייסד שותף של חברת הייעוץ במדעי החיים Bioassociate. מעריך שווי ואנליסט לחברות רבות בארץ ובחו"ל, בהן חברות רבות במדעי החיים</li>
 <li><strong>הון סיכון:</strong> חבר דירקטוריון במספר חברות טכנולוגיה צעירות ומשקיע אנג'ל בסטארטאפים</li>
 <li><strong>אנליזה:</strong> אנליסט ראשי בתוכנית האנליזה של הבורסה לתל אביב מטעם Frost &amp; Sullivan, ומוביל תוכנית הערכות שווי לחברות טכנולוגיה</li>
 <li><strong>רישוי:</strong> בעל רישיון יועץ השקעות מטעם רשות ניירות ערך</li>
